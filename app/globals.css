@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base:        #0A0A0F;
+  --bg-surface:     #13131A;
+  --bg-elevated:    #1C1C28;
+  --bg-border:      #2A2A3D;
+  --accent-primary: #FF6B2B;
+  --accent-blue:    #3B82F6;
+  --accent-success: #22C55E;
+  --accent-warning: #F59E0B;
+  --accent-danger:  #EF4444;
+  --text-primary:   #F0F0F5;
+  --text-secondary: #8B8BA7;
+  --text-muted:     #4A4A6A;
+  --glow-orange:    rgba(255, 107, 43, 0.15);
+  --font-syne:      'Syne', system-ui, sans-serif;
+  --font-dm-sans:   'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* FullCalendar Dark Theme Overrides */
+.fc {
+  --fc-border-color: var(--bg-border);
+  --fc-button-bg-color: var(--bg-elevated);
+  --fc-button-border-color: var(--bg-border);
+  --fc-button-hover-bg-color: var(--accent-primary);
+  --fc-button-hover-border-color: var(--accent-primary);
+  --fc-button-active-bg-color: var(--accent-primary);
+  --fc-button-active-border-color: var(--accent-primary);
+  --fc-event-bg-color: var(--accent-primary);
+  --fc-event-border-color: var(--accent-primary);
+  --fc-today-bg-color: rgba(255, 107, 43, 0.05);
+  --fc-page-bg-color: var(--bg-surface);
+  --fc-neutral-bg-color: var(--bg-elevated);
+  --fc-list-event-hover-bg-color: var(--bg-elevated);
+  --fc-theme-standard-border-color: var(--bg-border);
+  --fc-non-business-color: rgba(10, 10, 15, 0.3);
+}
+
+.fc .fc-button {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number,
+.fc .fc-timegrid-slot-label-cushion {
+  color: var(--text-secondary);
+}
+
+.fc .fc-toolbar-title {
+  font-family: var(--font-syne), sans-serif;
+  color: var(--text-primary);
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
